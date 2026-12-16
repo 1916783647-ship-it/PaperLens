@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203d35">
+  <title>论文核对工作台 · PaperLens</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/report.css">
+  <script src="/static/region-geometry.js" defer></script>
+  <script src="/static/review-drafts.js" defer></script>
+  <script src="/static/vision-consent.js" defer></script>
+  <script src="/static/image-batches.js" defer></script>
+  <script src="/static/image-checks.js" defer></script>
+  <script src="/static/app.js" defer></script>
+<script src="/static/report.js" defer></script>
+  <script src="/static/analysis.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="PaperLens 首页"><span class="brand-mark">P<span>·</span></span><span>PaperLens<small>论文核对工作台</small></span></a>
+    <div class="sidebar-label">工作空间</div>
+    <button class="new-task" id="new-task"><span>＋</span> 上传新论文</button>
+    <div class="section-label"><span>最近的论文</span><button class="icon-button" id="refresh-runs" title="刷新任务列表" aria-label="刷新任务列表">↻</button></div>
+    <nav id="run-list" aria-label="已保存的论文"><p class="muted small">正在读取本地任务…</p></nav>
+    <button id="show-deleted" class="text-button trash-toggle">已删除论文</button>
+    <div class="sidebar-bottom"><span class="local-dot"></span> 本地工作空间<small>文件与修改记录保存在本机</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs">工作空间 <span>/</span> <strong id="breadcrumb">论文准备</strong></div><span class="phase-badge">论文工作台</span></header>
+    <div class="content">
+      <section class="page-heading"><div><p class="eyebrow">PAPER PREPARATION</p><h1>论文准备</h1><p class="subtitle">上传完整论文，对照原文校正提取结果，保存为后续检测使用的数据。</p></div><div class="stage-note"><span>01 上传解析</span><i>→</i><strong>02 校正确认</strong><i>→</i><span>03 异常检测</span></div></section>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="upload-panel" class="upload-panel">
+        <div class="upload-intro"><span class="folder-icon">↥</span><h2>从一篇论文开始</h2><p>支持可提取文字的 PDF，建议先使用机器学习领域的实验论文。</p></div>
+        <label id="dropzone" class="dropzone" for="pdf-file"><span class="file-symbol">PDF</span><strong id="file-label">点击选择，或将 PDF 拖到这里</strong><span id="file-detail">完整论文 · 最大 100 MB · 最多 200 页</span><span class="select-file">选择 PDF 文件</span></label>
+        <input id="pdf-file" type="file" accept=".pdf,application/pdf" class="sr-only">
+        <div class="upload-actions"><p>保留原始文件，自动建立页码、区域与证据引用。</p><button id="parse-button" class="button primary" disabled>开始解析 <span>→</span></button></div>
+        <div class="first-steps"><div><b>01</b><span><strong>提取内容</strong><small>正文、实验表格与结果图</small></span></div><div><b>02</b><span><strong>对照校正</strong><small>逐页核对，补全遗漏信息</small></span></div><div><b>03</b><span><strong>保存确认</strong><small>保留原值与每一次修改</small></span></div></div>
+      </section>
+      <section id="workspace" hidden>
+        <div class="document-bar"><div class="document-name"><span class="mini-pdf">PDF</span><div><h2 id="document-title"></h2><p id="document-meta"></p></div></div><div class="document-actions"><span id="save-state" class="status-pill"></span><button id="open-analysis" class="button primary">检测与报告</button><a id="export-button" class="button secondary" href="#">导出数据</a></div></div>
+        <div id="stats" class="stats"></div>
+        <div class="workbench" id="workbench">
+          <section class="viewer panel" aria-label="原文预览">
+            <div class="panel-title"><h3>原文预览 <span>PDF SOURCE</span></h3><a id="source-link" target="_blank" rel="noopener">打开 PDF ↗</a></div>
+            <div class="viewer-toolbar"><div class="pagination"><button id="prev-page" class="icon-button" aria-label="上一页">‹</button><label for="page-input">第</label><input id="page-input" type="number" min="1" value="1" aria-label="预览页码"><span id="page-total"></span><button id="jump-page" class="text-button">跳转</button><button id="next-page" class="icon-button" aria-label="下一页">›</button></div><label class="toggle-label"><input id="show-boxes" type="checkbox" checked> 显示区域</label></div>
+            <div id="region-edit-toolbar" class="region-edit-toolbar" hidden><p>拖动框内移动，拖动边角缩放；也可重新框选。</p><div><button id="region-redraw">重新框选</button><button id="region-save">保存此项</button><button id="region-done">完成调整</button><button id="region-cancel">取消范围修改</button></div></div>
+            <div class="page-scroll" id="page-scroll"><div class="page-canvas" id="page-canvas"><img id="page-image" alt="论文原文页面" draggable="false"><svg id="page-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="提取区域和框选工具"></svg></div><p id="page-missing" hidden>该页未生成预览，请打开原始 PDF 核对。</p></div>
+            <div class="viewer-footer"><span><i class="legend-text"></i>正文</span><span><i class="legend-table"></i>表格</span><span><i class="legend-image"></i>图片</span><small id="viewer-hint">点击右侧条目，在原文中定位</small></div>
+          </section>
+          <section class="editor panel" aria-label="提取内容">
+            <div class="panel-title editor-title"><h3>提取内容 <span>EXTRACTED CONTENT</span></h3><div class="reading-controls"><button id="toggle-source" class="text-button" aria-expanded="true" aria-controls="source-panel">收起原文 PDF</button><label class="toggle-label"><input id="all-pages" type="checkbox"> 全部页</label></div></div>
+            <div class="content-toolbar"><div class="content-zoom" role="group" aria-label="提取内容缩放"><button id="zoom-out" aria-label="缩小提取内容">A−</button><output id="zoom-value" aria-live="polite">100%</output><button id="zoom-in" aria-label="放大提取内容">A＋</button><button id="zoom-reset">重置</button></div><div class="extraction-actions"><button id="refresh-text" class="text-button">重新提取正文</button><button id="refresh-images" class="text-button" hidden>重新提取图片</button></div></div>
+            <div class="quick-save-bar"><label for="quick-actor">修改人</label><input id="quick-actor" maxlength="80" placeholder="姓名或组员编号"><button id="save-all-inline">保存全部修改</button><span id="inline-save-status" role="status">修改后请保存</span></div>
+            <div id="content-page-controls" class="content-page-controls" hidden><button id="content-prev-page">上一页</button><label>第 <input id="content-page-input" type="number" min="1" value="1" aria-label="单栏阅读页码"></label><span id="content-page-total"></span><button id="content-jump-page">跳转</button><button id="content-next-page">下一页</button></div>
+            <div id="text-upgrade-note" class="text-upgrade-note" hidden>点击“重新提取正文”更新标题、段落和公式展示，表格和图片校正会保留。</div>
+            <div id="image-upgrade-note" class="text-upgrade-note" hidden>点击“重新提取图片”合并组合图和流程图，人工补充及修改的图片会保留。</div>
+            <div class="tabs" role="tablist" aria-label="提取内容类型"><button role="tab" id="tab-texts" data-tab="texts" aria-selected="true">正文 <span></span><span class="tab-pending" hidden></span></button><button role="tab" id="tab-tables" data-tab="tables" aria-selected="false">表格 <span></span><span class="tab-pending" hidden></span></button><button role="tab" id="tab-images" data-tab="images" aria-selected="false">图片 <span></span><span class="tab-pending" hidden></span></button></div>
+            <div class="editor-description"><p id="tab-description"></p><button id="add-image" class="text-button" hidden>＋ 补充图片区域</button></div>
+            <div id="editor-body" class="editor-body" role="tabpanel" aria-labelledby="tab-texts"></div>
+          </section>
+        </div>
+        <details id="image-checks-panel" class="panel numeric-panel">
+          <summary>图像检测高级操作</summary>
+          <button id="open-image-checks" hidden type="button">载入图像复核</button>
+          <div class="image-checks-content">
+            <p>比较已核对保存图片，查找整图重复、无损裁剪，以及缩放、压缩或直角旋转后的整图近似重复。发现后请结合图注核对复用用途。</p>
+            <p id="image-checks-note" class="helper"></p>
+            <label><input id="image-checks-advanced" type="checkbox">扩展检查：变换后的局部重复、图内复制、参考图差异（耗时较长）</label>
+            <button id="image-checks-run" type="button" class="button primary">更新本地检查结果</button>
+            <button id="image-checks-export" type="button" class="button secondary" hidden>导出本次结果</button>
+            <button id="image-report-export" type="button" class="button secondary" hidden>导出复核报告</button>
+            <div id="image-checks-result" role="status" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <section class="save-panel"><div class="confirm-section"><h3>保存本次核对</h3><label class="check-line"><input type="checkbox" id="acknowledged"><span>我已对照原文核对全文提取内容，确认所有待核对项均已检查。</span></label><p id="confirmation-note">保存草稿会保留逐项核对状态；保存并确认将确认全文内容。</p></div><div class="save-controls"><label for="actor">修改人<input id="actor" type="text" maxlength="80" placeholder="填写姓名或组员编号" autocomplete="name"></label><div class="save-buttons"><button id="save-draft" class="button secondary">保存草稿</button><button id="confirm-button" class="button primary">保存并确认 <span>✓</span></button></div></div></section>
+      </section>
+      <footer class="page-footer"><span>PaperLens / 论文数据准备</span><span>自动提取结果需人工核对 · 数值与图像证据分开追溯</span></footer>
+    </div>
+  </main>
+  <div id="busy" class="busy" hidden><div class="busy-card"><div class="spinner"></div><h2 id="busy-title">正在解析论文</h2><p id="busy-description">正在提取正文、表格和图片，请保持页面打开。</p><small>耗时取决于论文页数与版面复杂度</small></div></div>
+  <dialog id="content-reader" class="content-reader" aria-labelledby="reader-title"><div class="reader-header"><div><h2 id="reader-title">放大查看</h2><p id="reader-meta"></p></div><button id="close-reader" class="button secondary">关闭</button></div><div class="reader-toolbar" role="group" aria-label="阅读窗口缩放"><button id="reader-zoom-out" aria-label="缩小阅读内容">A−</button><output id="reader-zoom-value" aria-live="polite">100%</output><button id="reader-zoom-in" aria-label="放大阅读内容">A＋</button><button id="reader-zoom-reset">重置</button></div><div id="reader-content" class="reader-content"></div></dialog>
+  <div id="run-menu" class="run-menu" role="menu" hidden><button id="menu-delete-run" role="menuitem">删除论文</button></div>
+  <dialog id="deleted-dialog" class="deleted-dialog" aria-labelledby="deleted-title"><div class="reader-header"><div><h2 id="deleted-title">已删除论文</h2><p>删除后从工作空间移除，原文件与修改可在这里恢复。</p></div><button id="close-deleted">关闭</button></div><div id="deleted-list"></div></dialog>
+</body>
+</html>

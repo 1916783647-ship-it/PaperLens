@@ -1,0 +1,37 @@
+{
+  "agents": {
+    "dispatch": {
+      "platform": "deepseek",
+      "model": "deepseek-flash",
+      "api_key": ""
+    },
+    "numeric": {
+      "platform": "deepseek",
+      "model": "deepseek-flash",
+      "api_key": ""
+    },
+    "review": {
+      "platform": "deepseek",
+      "model": "deepseek-flash",
+      "api_key": ""
+    },
+    "image": {
+      "platform": "deepseek",
+      "model": "deepseek-flash",
+      "api_key": ""
+    }
+  }
+}
+// 修改说明：在 workspace/agents.local.json 里改，保存后重新启动 PaperLens。
+// dispatch 是调度，numeric 是数值初检，review 是数值二次审核，image 是图片候选的模型复核。
+// api_key 的双引号内填该角色使用的真实密钥。可以共用同一平台的一把 Key，也可以分别填写。
+// 留空时按平台读取原 .env 或环境变量；四项默认都读取 DEEPSEEK_API_KEY。custom 必须自己填 Key。
+// deepseek、openai、bailian-beijing、bailian-singapore 使用内置地址。文本角色用 DeepSeek/OpenAI 时默认 high。
+// 例 1：只把图像复核改成通义千问，将上面的 image 对象替换成下面这一行的对象（填入对应地域的百炼 Key）。
+// "image": {"platform": "bailian-beijing", "model": "qwen3-vl-plus", "api_key": "在本机填写"}
+// 例 2：只把审核改成本机 Codex CLI，使用临时会话，无需 api_key。
+// "review": {"platform": "codex-cli", "model": "gpt-6.2-astra", "reasoning_effort": "high"}
+// 例 3：使用可信的兼容平台时填完整 HTTPS API 根地址（含平台要求的 /v1），模型名使用平台实际提供的 ID。
+// "numeric": {"platform": "custom", "base_url": "https://your-provider.example/v1", "model": "模型ID", "api_key": "在本机填写"}
+// 图片角色需要支持图片输入的模型；Codex CLI 仅用于三个文本角色。本地图像匹配不需要 Key。
+// 支持以 // 开头的整行注释。请保留四个角色，实际密钥文件只保存在本机。

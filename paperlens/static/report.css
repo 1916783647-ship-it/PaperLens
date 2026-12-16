@@ -1,0 +1,66 @@
+/* Report styles are also included in the stand-alone HTML export. */
+.report-mode > #stats,.report-mode > #workbench,.report-mode > .save-panel,.reading-report .page-heading,.report-mode #export-button,.report-mode #save-state{display:none}
+.report-workspace[hidden],.report-workspace [hidden]{display:none!important}
+.report-workspace,.portable{color:#243e35;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+.report-workspace{margin:20px 0 32px}
+.report-hero,.report-branch,.report-section,.review-box,.unfinished,.report-controls,.portable{background:#fff;border:1px solid #d6e1d8;border-radius:14px}
+.report-hero{padding:26px 30px 18px;background:linear-gradient(110deg,#f0f6ec,#fff 75%)}
+.report-kicker{margin:0;color:#4c7258;font-weight:700;letter-spacing:.1em;font-size:14px}
+.report-hero h1,.report-workspace>div>h1{font-size:clamp(23px,2.4vw,36px);line-height:1.25;letter-spacing:-.025em;margin:8px 0;overflow-wrap:anywhere}
+.report-meta,.report-summary,.report-workspace .helper{color:#526459}
+.report-meta{font-size:13px}.report-summary{margin:12px 0 0}
+.report-metrics,.report-branches,.report-image-pair{display:grid;gap:12px}
+.report-metrics{grid-template-columns:repeat(5,minmax(0,1fr));margin:20px 0 0}
+.report-metric{background:#fff;border:1px solid #d9e2da;border-top:3px solid #97aa9c;border-radius:7px;padding:10px 14px}
+.report-metric strong,.report-metric span{display:block}.report-metric strong{font-size:28px;font-variant-numeric:tabular-nums}.report-metric span{color:#526459;font-size:13px}
+.report-metric.supported{border-top-color:#598971}.report-metric.refuted{border-top-color:#b85b4b}.report-metric.undetermined{border-top-color:#b38742}.report-metric.image{border-top-color:#73899e}
+.report-branches,.report-image-pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.report-branch,.report-section,.review-box,.unfinished,.report-controls{padding:16px 20px}
+.report-branch h3,.report-list-head h2,.result-body h4,.result-body figure{margin:0}
+.report-branch small,.review-choice small{font-weight:400;color:#566d5e;font-size:13px}
+.report-branch h3 small{margin-left:12px}
+.branch-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 20px;margin:10px 0 0;font-size:13px}
+.branch-counts div,.report-list-head,.report-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.branch-counts dd{font-weight:650;margin:0}
+.report-controls,.report-workspace>.analysis-actions,.review-box,.unfinished,.report-section{margin:12px 0}
+.report-controls select,.report-list-head select{max-width:100%;border:1px solid #b7c8bc;border-radius:6px;background:white;padding:7px;color:#294938}
+.report-list-head{margin-bottom:12px}.report-list-head h2{font-size:20px}
+.report-workspace .analysis-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.scope-box summary,.review-box>summary,.unfinished>summary,#image-checks-panel>summary{cursor:pointer;font-weight:650}
+.scope-box .analysis-actions,.scope-box details{margin:8px}.scope-box label{margin-right:8px}
+.result-row{border-top:1px solid #dde5df;padding:0;margin:0;background:white}
+.result-row>summary{display:flex;align-items:center;list-style:none;gap:12px;cursor:pointer;padding:14px 0}
+.result-title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1;min-width:0;color:#294037}
+.detail-action,.report-locate{color:#276347;font-size:13px;white-space:nowrap}
+.report-badge{display:inline-block;padding:3px 10px;border-radius:5px;background:#e8eeeb;font-size:12px;font-weight:650}
+.report-badge.supported{background:#e4f2e7;color:#2d6340}.report-badge.refuted{background:#fbe7e1;color:#923f36}
+.report-badge.undetermined{background:#f9efd7;color:#775413}.report-badge.image{background:#e8eef6;color:#425e78}
+.result-body,.review-choice,.unfinished{overflow-wrap:anywhere}
+.result-body{padding:2px 8px 18px}.result-body h4{margin-top:12px;font-size:14px}.result-body p,.result-body blockquote{margin:5px 0 9px;white-space:pre-line}
+.result-body blockquote,.fact{padding:8px 12px;border-left:3px solid #a6bca8;background:#f5f8f4}
+.report-locate{display:inline-block;margin:3px 8px;text-decoration:underline}
+.review-choice{display:flex;align-items:baseline;gap:9px;border-bottom:1px solid #e1e8e1;padding:8px 0}.review-choice small{display:block}
+.report-image-pair img{max-width:100%;height:auto;display:block}.report-image-pair figure{min-width:0}
+.report-image-pair figcaption{font-size:13px}.image-match-visual{position:relative;width:fit-content;max-width:100%}
+.image-match-box{position:absolute;box-sizing:border-box;pointer-events:none;border:2px solid #bb4d3b}
+.portable{max-width:1050px;margin:22px auto;padding:20px}.portable .result-title{white-space:normal}
+.vision-consent{border:1px solid #a6bca8;border-radius:12px;padding:22px;max-height:86vh;width:min(850px,92vw);overflow:auto}
+.vision-consent::backdrop{background:#1a3029aa}.vision-consent img{max-width:100%}.vision-consent footer{position:sticky;bottom:0;background:#fff;padding:10px;display:flex;gap:12px}
+@media(max-width:750px){.report-hero{padding:18px}.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.report-branches,.report-image-pair{grid-template-columns:1fr}.report-controls{align-items:flex-start;flex-direction:column}.report-list-head{flex-wrap:wrap}.report-metric strong{font-size:22px}}
+
+.reading-report .document-bar .document-name,.reading-report #notice:not(.error){display:none}
+.reading-report .document-bar{padding:0;justify-content:flex-end;background:transparent;border:none}
+.report-controls>.analysis-actions,.report-workspace>.analysis-actions{margin-top:6px;margin-bottom:6px}
+.report-workspace > [role=status]{margin:8px 0}
+
+.result-row[open]>summary{align-items:baseline}
+.result-row[open]>summary .result-title{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere}
+.report-evidence{border-top:1px solid #dae4dc;margin-top:14px;padding-top:8px}
+.report-evidence>summary,.report-advanced>summary{cursor:pointer;color:#305d46;padding:5px 0;font-weight:600}
+.report-evidence[open]>summary{margin-bottom:8px}
+.evidence-locations p{font-size:14px}
+.report-advanced{font-size:14px}.report-advanced[open]>a{display:inline-block;padding:5px 0}
+.report-previews{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin:10px 0}
+.report-previews figure{flex:1 1 180px;max-width:420px}
+.report-previews img{display:block;max-width:100%;max-height:144px;object-fit:contain}
+.report-previews figcaption{font-size:13px;margin-top:5px;overflow-wrap:anywhere}

@@ -1,0 +1,56 @@
+{
+  "dispatch": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "backend": "api",
+    "api_base": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "timeout": 300,
+    "max_output_tokens": 32768,
+    "reasoning_effort": "high",
+    "provider_options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "numeric": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "backend": "api",
+    "api_base": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "timeout": 300,
+    "max_output_tokens": 32768,
+    "reasoning_effort": "high",
+    "provider_options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "review": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "backend": "api",
+    "api_base": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "timeout": 300,
+    "max_output_tokens": 32768,
+    "reasoning_effort": "high",
+    "provider_options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  }
+}

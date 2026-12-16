@@ -1,0 +1,98 @@
+[
+  {
+    "snapshot": {
+      "document_id": "doc_093cb0726520",
+      "pdf_sha256": "093cb0726520f685d1be855aa874b12a6eb75c87638c2cd191fd67278a1134ad",
+      "run_id": "s1_rect",
+      "bundle_revision": 1,
+      "bundle_sha256": "1cb44d31b6ed5ee29cd4eddd5075473e54d2945240be5ca8cd86f491113896c1"
+    },
+    "table_id": "P0007-TB001",
+    "rows": [
+      1,
+      2
+    ],
+    "parent_columns": [
+      null,
+      null,
+      4,
+      4,
+      4,
+      4,
+      8,
+      8,
+      8,
+      8
+    ],
+    "image": "s21_experiment/header_sources/0.png",
+    "basis": "Original PDF header group rules and spanning labels, checked visually"
+  },
+  {
+    "snapshot": {
+      "document_id": "doc_025fc2c21d83",
+      "pdf_sha256": "025fc2c21d83e6b1f2e1ac1079b8639e3181e8769d020fb3f95b2ba519e6b08b",
+      "run_id": "s1_rect",
+      "bundle_revision": 1,
+      "bundle_sha256": "7464d8c851eaa225ab18e702c3a7d0f6d7c2a97dc99ac4a4200e44db6d68d352"
+    },
+    "table_id": "P0005-TB004",
+    "rows": [
+      1,
+      2
+    ],
+    "parent_columns": [
+      null,
+      null,
+      4,
+      4,
+      5,
+      5,
+      null
+    ],
+    "image": "s21_experiment/header_sources/1.png",
+    "basis": "Original PDF header group rules and spanning labels, checked visually"
+  },
+  {
+    "snapshot": {
+      "document_id": "doc_e2982885406e",
+      "pdf_sha256": "e2982885406ee9848c5ec9d6da0b834b003075ed3526ed32f993407b8b3d201e",
+      "run_id": "s1_review",
+      "bundle_revision": 2,
+      "bundle_sha256": "f0181f8bfc0110cf15a287b6cb1eab5f5821305336dba0502ab784dedc421060"
+    },
+    "table_id": "P0007-TB001",
+    "rows": [
+      1,
+      2
+    ],
+    "parent_columns": [
+      null,
+      2,
+      2,
+      4,
+      4,
+      4,
+      8,
+      8,
+      8,
+      8,
+      12,
+      12,
+      12,
+      12
+    ],
+    "image": "s21_experiment/header_sources/2.png",
+    "basis": "Original PDF header group rules and spanning labels, checked visually"
+  },
+  {
+    "snapshot": {
+      "document_id": "doc_e2982885406e",
+      "pdf_sha256": "e2982885406ee9848c5ec9d6da0b834b003075ed3526ed32f993407b8b3d201e",
+      "run_id": "s1_review",
+      "bundle_revision": 2,
+      "bundle_sha256": "f0181f8bfc0110cf15a287b6cb1eab5f5821305336dba0502ab784dedc421060"
+    },
+    "table_id": "P0012-TB001",
+    "blocked": "Table 7 contains several experimental records concatenated inside each cell. Requires corrected source grid."
+  }
+]

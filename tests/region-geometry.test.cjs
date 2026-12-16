@@ -1,0 +1,18 @@
+"use strict";
+const assert = require("node:assert/strict");
+const geometry = require("../paperlens/static/region-geometry.js");
+const box = [.2,.3,.6,.7];
+assert.deepEqual(geometry.move(box,.1,-.1),[.3,.2,.7,.6]);
+assert.deepEqual(geometry.move(box,2,-2),[.6,0,1,.4]);
+assert.deepEqual(geometry.resize(box,.1,.1,"nw"),[.3,.4,.6,.7]);
+assert.deepEqual(geometry.resize(box,2,-2,"se"),[.2,.3,1,.305]);
+assert.deepEqual(geometry.resize(box,-2,0,"w"),[0,.3,.6,.7]);
+assert.deepEqual(geometry.resize(box,0,2,"n"),[.2,.695,.6,.7]);
+assert.deepEqual(geometry.resize(box,2,2,"ne"),[.2,.695,1,.7]);
+assert.deepEqual(geometry.resize(box,-2,-2,"sw"),[0,.3,.6,.305]);
+assert.deepEqual(geometry.resize(box,.1,0,"e"),[.2,.3,.7,.7]);
+assert.deepEqual(geometry.resize(box,0,.1,"s"),[.2,.3,.6,.8]);
+assert.deepEqual(geometry.draw([.8,.9],[.1,.2]),[.1,.2,.8,.9]);
+assert.deepEqual(geometry.draw([-.1,1.1],[.2,.3]),[0,.3,.2,1]);
+assert.deepEqual(box,[.2,.3,.6,.7]);
+console.log("Region movement, all eight handles, page limits and drawing passed.");
